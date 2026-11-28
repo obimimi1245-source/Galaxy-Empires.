@@ -1,4 +1,5 @@
-name: Build Galaxy Empires APK
+
+name: Build Galaxy Wars APK
 
 on:
   workflow_dispatch:
@@ -12,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip -q Galaxy-Empires-Android-Project.zip -d project
+        run: unzip -q Galaxy-Empires-Fixed.zip -d project
 
       - uses: actions/setup-java@v4
         with:
@@ -28,5 +29,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Galaxy-Empires-APK
+          name: Galaxy-Wars-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
+          
