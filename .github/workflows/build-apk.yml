@@ -18,12 +18,17 @@ jobs:
           SETTINGS=$(find project -name settings.gradle.kts -type f | head -n 1)
           if [ -z "$SETTINGS" ]; then
             echo "ERROR: settings.gradle.kts not found"
-            find project -maxdepth 4 -type f
+            find project -maxdepth 5 -type f
             exit 1
           fi
           PROJECT_DIR=$(dirname "$SETTINGS")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
           echo "Found project: $PROJECT_DIR"
+
+      - name: Replace LocalServer
+        run: |
+          mkdir -p "$PROJECT_DIR/app/src/main/java/com/galaxyempires"
+          cp app/src/main/java/com/galaxyempires/LocalServer.kt "$PROJECT_DIR/app/src/main/java/com/galaxyempires/LocalServer.kt"
 
       - uses: actions/setup-java@v4
         with:
