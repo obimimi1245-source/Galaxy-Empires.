@@ -13,7 +13,17 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip -q Galaxy-wars.zip -d project
+        run: |
+          unzip -q Galaxy-wars.zip -d project
+          SETTINGS=$(find project -name settings.gradle.kts -type f | head -n 1)
+          if [ -z "$SETTINGS" ]; then
+            echo "ERROR: settings.gradle.kts not found"
+            find project -maxdepth 4 -type f
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$SETTINGS")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+          echo "Found project: $PROJECT_DIR"
 
       - uses: actions/setup-java@v4
         with:
@@ -25,10 +35,10 @@ jobs:
           gradle-version: "8.9"
 
       - name: Build APK
-        run: gradle -p project :app:assembleDebug
+        run: gradle -p "$PROJECT_DIR" :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: Galaxy-Wars-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
           
